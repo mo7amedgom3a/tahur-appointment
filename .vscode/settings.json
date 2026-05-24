@@ -1,0 +1,16 @@
+{
+    "sqltools.connections": [
+        {
+            "mysqlOptions": {
+                "authProtocol": "default",
+                "enableSsl": "Disabled"
+            },
+            "ssh": "Disabled",
+            "previewLimit": 50,
+            "server": "localhost",
+            "driver": "MySQL",
+            "name": "tahur-db",
+            "connectString": "mysql://user_dev:Dev_Secure_Pass_2026!@84.8.116.79:3306/tahur_dev"
+        }
+    ]
+}

@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: tahur_backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    environment:
+      - DATABASE_URL=sqlite+aiosqlite:///./tahur.db
+      - REDIS_URL=redis://redis:6379/0
+      - SECRET_KEY=tahur-dev-secret-key-123456
+      - DEBUG=true
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7.2-alpine
+    container_name: tahur_redis
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  redis_data:
