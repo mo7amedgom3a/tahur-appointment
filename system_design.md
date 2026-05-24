@@ -2,6 +2,8 @@
 
 This document provides a comprehensive system design and technical walkthrough of the **Tahur** medical matching prototype. It delineates the interactions between the React SPA frontend, the FastAPI backend, SQLite relational storage, Redis transient caches, and live WebSocket duplex protocols.
 
+![High-level Tahur architecture](img/high-level.png)
+
 ---
 
 ## 1. System Architecture Overview
@@ -55,12 +57,16 @@ flowchart TB
     WS -->|CONSULTATION_STARTED| Doctor
 ```
 
+![End-to-end consultation workflow](img/end2end-workflow.png)
+
 ---
 
 ## 2. Storage & Cache Tier Schemas
 
 ### A. Redis Cache Structures
 Redis acts as a high-speed, volatile presence and state-tracking layer. 
+
+![Storage layer: Redis and SQLite integration](img/storage-layer.png)
 
 1. **Doctor Online Pool**
    * **Key**: `doctors:online`
@@ -219,7 +225,15 @@ sequenceDiagram
 
 ---
 
-## 4. WebSocket Signalling Frame Protocol
+## 4. WebSocket Use Cases
+
+The system uses WebSocket events for doctor presence, appointment invitations, invitation responses, consultation start signaling, and live chat messages during active sessions.
+
+![WebSocket use cases and event flows](img/websocket-cases.png)
+
+---
+
+## 5. WebSocket Signalling Frame Protocol
 
 To prevent frame serialization overhead, the gateway uses a standardized envelope format:
 
